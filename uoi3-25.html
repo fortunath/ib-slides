@@ -524,8 +524,7 @@
           <button class="p6-vote-btn" onclick="addVote(2)"><span>☕ 일회용 컵 대신 내 머그컵 쓰기</span><span class="p6-vcnt" id="vc2">0명</span></button>
           <button class="p6-vote-btn" onclick="addVote(3)"><span>♻️ 깨끗이 헹궈 분리배출하기</span><span class="p6-vcnt" id="vc3">0명</span></button>
           <div style="display:flex; gap:14px; margin-top:6px;">
-            <button class="eco-pill-btn" style="padding:14px 32px; font-size:26px;" onclick="startTimer(300)">⏱️ 5분 타이머</button>
-            <button class="hud-btn" style="background:#fff; border:2px solid #cfe3bf;" onclick="resetVotes()">🔄 초기화</button>
+            <button class="hud-btn" style="background:#fff; border:2px solid #cfe3bf;" onclick="resetVotes()">🔄 투표 초기화</button>
           </div>
         </div>
         <div class="p6-photos">
@@ -563,7 +562,6 @@
             <div class="p7-item"><strong>3️⃣ ❓ 궁금</strong>26~28차시 머그컵 만들기에서 가장 기대되는 점은?</div>
             <div class="p7-item" style="background:var(--green-soft); border-left-color:var(--green-deep);"><strong>🔜 다음 26차시 예고</strong>일회용 컵 문제를 알아보고, 나만의 지구 지킴이 머그컵 밑그림을 그려요!</div>
           </div>
-          <div><button class="eco-pill-btn" onclick="startTimer(180)">⏱️ 3분 성찰 타이머 시작</button></div>
         </div>
       </div>
     </section>
@@ -710,9 +708,7 @@
     document.getElementById('mP').textContent = m.p;
     document.getElementById('mQ').textContent = m.q;
     document.getElementById('mYt').style.display = m.yt ? 'block' : 'none';
-    document.getElementById('mActionWrap').innerHTML = m.timer
-      ? `<button class="eco-pill-btn" style="padding:14px 30px;font-size:26px;" onclick="closeModal();startTimer(${m.timer})">⏱️ 7분 꾸미기 타이머 시작</button>`
-      : '';
+    document.getElementById('mActionWrap').innerHTML = '';
     document.getElementById('modalBg').classList.add('open');
   }
   function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
