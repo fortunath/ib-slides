@@ -90,23 +90,23 @@
 
   /* 5쪽: 좌측 검정 패널 + 우측 5단계 제작 로드맵 (p6) */
   .r5-black-panel {
-    position: absolute; top: 0; bottom: 0; left: 130px; width: 690px; background: var(--black); z-index: 8;
-    padding: 150px 70px 100px; display: flex; flex-direction: column; justify-content: center; gap: 26px;
+    position: absolute; top: 0; bottom: 0; left: 100px; width: 590px; background: var(--black); z-index: 8;
+    padding: 130px 56px 90px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
   }
   .r5-black-panel .r-kicker { color: var(--sage); }
-  .r5-black-panel .r-h1 { color: #fff; font-size: 68px; }
-  .r5-black-panel .r-p { color: #e5e7eb; font-size: 32px; }
-  .r5-road { position: absolute; left: 890px; right: 120px; top: 210px; z-index: 10; display: flex; flex-direction: column; gap: 24px; }
+  .r5-black-panel .r-h1 { color: #fff; font-size: 64px; }
+  .r5-black-panel .r-p { color: #e5e7eb; font-size: 30px; }
+  .r5-road { position: absolute; left: 745px; right: 110px; top: 135px; z-index: 10; display: flex; flex-direction: column; gap: 18px; }
   .road-row {
-    display: grid; grid-template-columns: 200px 1fr 110px; align-items: center; gap: 20px;
-    border-bottom: 2px solid rgba(255,255,255,0.45); padding-bottom: 20px; cursor: pointer;
+    display: grid; grid-template-columns: 225px 1fr 90px; align-items: center; gap: 18px;
+    border-bottom: 2px solid rgba(255,255,255,0.45); padding-bottom: 16px; cursor: pointer;
   }
-  .road-step { font-size: 30px; font-weight: 900; color: #fff; }
-  .road-bar { background: var(--black); color: #fff; padding: 18px 26px; font-size: 29px; font-weight: 800; transition: transform 0.16s ease; }
+  .road-step { font-size: 28px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .road-bar { background: var(--black); color: #fff; padding: 16px 24px; font-size: 27px; font-weight: 800; line-height: 1.3; transition: transform 0.16s ease; }
   .road-row:hover .road-bar { transform: translateX(8px); }
   .road-plus { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
-  .road-plus i { display: block; width: 5px; height: 58px; background: var(--black); }
-  .road-plus span { width: 58px; height: 58px; background: var(--black); color: #fff; font-size: 36px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .road-plus i { display: block; width: 5px; height: 54px; background: var(--black); }
+  .road-plus span { width: 54px; height: 54px; background: var(--black); color: #fff; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 
   /* 6쪽: 안전 주의사항 2열 + 세로 사진 (p7) */
   .r6-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 10px; }
