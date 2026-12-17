@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>충주중앙탑초 4학년 IB 수업 서랍장 (시안)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --primary-soft: rgba(204, 120, 92, 0.12);
+      --ink: #141413;
+      --body: #3d3d3a;
+      --body-strong: #252523;
+      --muted: #6c6a64;
+      --muted-soft: #8e8b82;
+      --hairline: #e6dfd8;
+      --hairline-soft: #ebe6df;
+      --canvas: #faf9f5;
+      --surface-soft: #f5f0e8;
+      --surface-card: #efe9de;
+      --surface-cream-strong: #e8e0d2;
+      --surface-dark: #181715;
+      --surface-dark-elevated: #252320;
+      --on-primary: #ffffff;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --accent-teal: #5db8a6;
+      --accent-amber: #e8a55a;
+      --success: #5db872;
+      --font-serif: "Noto Serif KR", "Gowun Batang", Georgia, serif;
+      --font-sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-active); }
+
+    .btn-secondary {
+      background: var(--canvas);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 0 10px;
+      height: 36px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover { color: var(--ink); background: var(--surface-soft); }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    /* 안심 안내 띠 */
+    .reassure-bar {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--hairline);
+      padding: 9px 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--body);
+    }
+    .reassure-bar strong { color: var(--primary-active); font-weight: 600; }
+
+    /* 본문 컨테이너 */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* 히어로 소개 */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 34px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-left {
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary-active);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1.25;
+      letter-spacing: -0.6px;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--body);
+      margin: 0;
+      max-width: 600px;
+    }
+
+    .hero-dark-card {
+      background: var(--surface-dark);
+      color: var(--on-dark);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-dark-card .label {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    .hero-dark-card h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 4px 0 6px;
+      color: var(--on-dark);
+    }
+
+    .hero-dark-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--on-dark-soft);
+      line-height: 1.7;
+    }
+    .hero-dark-steps strong { color: var(--on-dark); }
+
+    /* 섹션 공통 */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* 디자인 틀 미리보기 스트립 */
+    .design-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .design-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .design-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .design-swatch {
+      height: 54px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .swatch-eco { background: linear-gradient(135deg, #dff3fb 0%, #c8ecd5 100%); color: #194d33; }
+    .swatch-chalk { background: linear-gradient(135deg, #1f4534 0%, #153125 100%); color: #fce38a; }
+    .swatch-mindmap { background: linear-gradient(135deg, #fff5d6 0%, #ffe08a 100%); color: #4a3500; }
+    .swatch-report { background: linear-gradient(135deg, #dfe6d8 0%, #c8d3be 100%); color: #1e241b; }
+    .swatch-pending { background: linear-gradient(135deg, #ebe6df 0%, #dfd7cb 100%); color: #57534a; border-style: dashed; }
+
+    .design-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-rec {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-wait {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #e8a55a;
+      color: #2c1b04;
+    }
+
+    .design-desc {
+      font-size: 13px;
+      color: var(--body);
+      margin: 0;
+    }
+
+    .design-add-card {
+      background: var(--canvas);
+      border: 1.5px dashed #cfc6ba;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--body);
+      min-height: 156px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .design-add-card:hover {
+      background: var(--surface-soft);
+      border-color: var(--primary);
+      color: var(--ink);
+    }
+
+    /* UOI 선택 탭 */
+    .uoi-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+    }
+
+    .uoi-tab {
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      color: var(--body);
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .uoi-tab:hover { background: var(--surface-card); }
+    .uoi-tab.active {
+      background: var(--ink);
+      color: var(--on-dark);
+      border-color: var(--ink);
+    }
+
+    /* 차시 서랍장 목록 */
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lesson-row {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lesson-row { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    .lesson-meta {
+      border-right: 1px solid var(--hairline-soft);
+      padding-right: 16px;
+    }
+    @media (max-width: 820px) {
+      .lesson-meta { border-right: none; border-bottom: 1px solid var(--hairline-soft); padding-right: 0; padding-bottom: 12px; }
+    }
+
+    .lesson-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-active);
+      margin-bottom: 4px;
+    }
+
+    .lesson-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .lesson-book {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .lesson-slides-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slides-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .slide-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 220px;
+      max-width: 275px;
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .slide-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-card);
+      transform: translateY(-1px);
+    }
+
+    .slide-card.pending {
+      background: #fdf8f2;
+      border: 1.5px dashed var(--primary);
+      cursor: default;
+    }
+    .slide-card.pending:hover { transform: none; background: #fdf8f2; }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      color: var(--body);
+    }
+
+    .tag-design { background: var(--surface-dark); color: var(--on-dark); border-color: var(--surface-dark); }
+    .tag-mode-think { background: #fdf0ea; color: #a9583e; border-color: #f2cab9; }
+    .tag-mode-book { background: #eef6f0; color: #2b683b; border-color: #cbe3d1; }
+    .tag-wait { background: #f8e5c8; color: #6d4307; border-color: #e8c387; }
+
+    .slide-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .slide-card-action {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary-active);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .empty-lesson-box {
+      background: var(--canvas);
+      border: 1px dashed var(--hairline);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .row-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--body-strong);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #d9d0c4;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .radio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      border: 1px solid #d9d0c4;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .radio-pill input { accent-color: var(--primary); }
+
+    .modal-note {
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-dark);
+      color: var(--on-dark);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 안내 박스 (다른 UOI 탭용) */
+    .uoi-placeholder {
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--body);
+    }
+    .uoi-placeholder h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 바 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07" stroke="#cc785c" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">충주중앙탑초 4학년 IB 수업 서랍장</div>
+          <div class="brand-sub">클로드 스타일 느낌 시안 · 구글 시트 차시표 연동형</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btnResetDemo" title="내가 눌러본 체험 요청만 초기화합니다">체험 초기화</button>
+        <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1c12lyuTe0VjqiEdYjhHAZRq1SmsVLd-cu88yd-h1DWE/edit" target="_blank" rel="noopener">
+          구글 시트 차시표 열기 ↗
+        </a>
+        <button class="btn btn-primary" id="btnOpenSlideModal">✨ 새 슬라이드 요청</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 안심 안내 띠 -->
+  <div class="reassure-bar">
+    다른 반 선생님이 만든 슬라이드를 열어 글·발표자 노트를 고쳐도 <strong>우리 반 컴퓨터에만 따로 저장</strong>되어 서로 섞이지 않습니다.
+  </div>
+
+  <main class="container">
+
+    <!-- 상단 소개 -->
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">충주중앙탑초 4학년 · 자유 선택 수업 서랍장</span>
+        <h1>교과서 수업은 그대로,<br />쓰고 싶은 차시만 골라 바로 여세요</h1>
+        <p class="hero-desc">
+          구글 시트 차시표의 교과서·사고기법 흐름은 그대로 유지됩니다.
+          HTML 슬라이드로 수업하고 싶은 차시만 골라 바로 열거나, 내 반 스타일로 새 슬라이드를 신청해 옆에 나란히 얹을 수 있습니다.
+        </p>
+      </div>
+
+      <aside class="hero-dark-card">
+        <div>
+          <div class="label">선생님 이용 순서 (내년 학교 컴퓨터 연동 시)</div>
+          <h2>클릭 한 번이면 서랍장에 쏙 들어옵니다</h2>
+        </div>
+        <ol class="hero-dark-steps">
+          <li><strong>이미 올라온 슬라이드</strong>가 마음에 들면 바로 클릭해 수업</li>
+          <li>다른 디자인으로 쓰고 싶으면 <strong>[+ 내 스타일로 만들기]</strong> 클릭</li>
+          <li>학교 컴퓨터 안티그래비티가 완성해 <strong>그 차시 옆에 나란히 추가</strong></li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- 1. 디자인 틀 미리보기 스트립 -->
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">1. 수업 슬라이드 디자인 틀</h2>
+          <p class="section-sub">현재 확보된 4종입니다. 마음에 드는 제니얼리 공유 링크를 올려 주시면 목록에 추가됩니다.</p>
+        </div>
+      </div>
+
+      <div class="design-strip" id="designStrip">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 2. UOI 탭 + 차시별 서랍장 -->
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">2. 차시별 HTML 슬라이드 서랍장</h2>
+          <p class="section-sub">같은 차시라도 반별로 만든 디자인이 나란히 놓입니다. 쓰고 싶은 반만 편하게 골라 쓰시면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="uoi-tabs" id="uoiTabs">
+        <button class="uoi-tab" data-uoi="uoi1">UOI 1 · 우리를 둘러싼 관계</button>
+        <button class="uoi-tab" data-uoi="uoi2">UOI 2 · 세상을 움직이는 숨은 규칙</button>
+        <button class="uoi-tab active" data-uoi="uoi3">UOI 3 · 변화하는 지구, 함께 사는 지혜</button>
+        <button class="uoi-tab" data-uoi="uoi2027">2027 UOI 3 (준비 중)</button>
+      </div>
+
+      <div id="lessonContainer" class="lesson-list">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 모달 1: 새 슬라이드 요청 -->
+  <div class="modal-backdrop" id="slideModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="slideModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="slideModalTitle">✨ 새 HTML 슬라이드 요청하기</h3>
+        <button class="close-btn" data-close="slideModal" aria-label="닫기">×</button>
+      </div>
+
+      <form id="slideRequestForm">
+        <div class="form-group">
+          <label class="form-label" for="reqLesson">어느 차시를 만들까요?</label>
+          <select class="form-control" id="reqLesson">
+            <option value="23">23차시 · 도시의 뜻과 특징 (사회 128~135쪽)</option>
+            <option value="24">24차시 · 도시 문제와 캠페인 문구 (사회 136~142쪽)</option>
+            <option value="25">25차시 · 지구 지킴이 하루 실천·환경 제안 편지</option>
+            <option value="26" selected>26차시 · 학급 머그컵 디자인 구상</option>
+            <option value="27">27차시 · 승화전사 그림·거울 글자 그리기</option>
+            <option value="28">28차시 · 열 압착 머그컵 완성·성찰</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqClass">요청하시는 반</label>
+          <select class="form-control" id="reqClass">
+            <option value="1반">4학년 1반</option>
+            <option value="2반">4학년 2반</option>
+            <option value="3반" selected>4학년 3반</option>
+            <option value="4반">4학년 4반</option>
+            <option value="5반">4학년 5반</option>
+            <option value="6반">4학년 6반</option>
+            <option value="7반">4학년 7반</option>
+            <option value="8반">4학년 8반</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqDesign">원하는 디자인 틀</label>
+          <select class="form-control" id="reqDesign">
+            <!-- JS로 기본 + 추가 디자인 채움 -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">수업 진행 방식</span>
+          <div class="radio-row">
+            <label class="radio-pill">
+              <input type="radio" name="reqMode" value="교과서 중심" checked />
+              <span>📖 교과서 중심</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="reqMode" value="사고기법 적용" />
+              <span>🧠 사고기법 적용</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqMemo">한 줄 부탁 (선택)</label>
+          <input class="form-control" id="reqMemo" type="text" placeholder="예: 충주 사례 사진을 크게 넣고 싶어요" />
+        </div>
+
+        <div class="modal-note">
+          이 시안에서는 클릭 시 해당 차시 칸 옆에 <strong>‘제작 대기 중’</strong> 카드가 바로 붙는 모습까지 체험할 수 있습니다.
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="slideModal">취소</button>
+          <button type="submit" class="btn btn-primary">요청 보내기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 모달 2: 새 제니얼리 디자인 신청 -->
+  <div class="modal-backdrop" id="designModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="designModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="designModalTitle">🎨 새 제니얼리 디자인 신청하기</h3>
+        <button class="close-btn" data-close="designModal" aria-label="닫기">×</button>
+      </div>
+
+      <form id="designRequestForm">
+        <div class="form-group">
+          <label class="form-label" for="genName">부르기 쉬운 디자인 이름</label>
+          <input class="form-control" id="genName" type="text" required placeholder="예: 우주 탐험형, 동화책형" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="genUrl">제니얼리 미리보기 공유 링크</label>
+          <input class="form-control" id="genUrl" type="url" required placeholder="https://view.genially.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="genNote">어울리는 수업 느낌 (선택)</label>
+          <input class="form-control" id="genNote" type="text" placeholder="예: 발표용·인포그래픽 위주라 과학 단원에 잘 어울려요" />
+        </div>
+
+        <div class="modal-note">
+          방탈출 게임처럼 특수한 틀보다는 <strong>발표용·인포그래픽 위주</strong> 디자인이 4학년 수업 슬라이드로 깔끔하게 바뀝니다.
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="designModal">취소</button>
+          <button type="submit" class="btn btn-primary">디자인 신청하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE_DESIGNS = [
+      { id: "eco", name: "에코형", rec: true, swatch: "swatch-eco", desc: "하늘·초록 자연 색감, 돌아가는 풍력발전기 · 환경·실천 수업 추천" },
+      { id: "chalk", name: "칠판형", rec: false, swatch: "swatch-chalk", desc: "짙은 초록 칠판과 분필 손그림 느낌 · 모든 차시 무난한 교실형" },
+      { id: "mindmap", name: "마인드맵형", rec: false, swatch: "swatch-mindmap", desc: "가운데 핵심 생각에서 가지로 뻗는 구성 · 생각 모으기·정리 추천" },
+      { id: "report", name: "리포트형", rec: false, swatch: "swatch-report", desc: "세이지 올리브 바탕과 단계 번호 안내 · 과학 실험·만들기 추천" }
+    ];
+
+    const BASE_LESSONS = [
+      {
+        num: 23,
+        title: "도시의 뜻과 인구·산업·교통 특징",
+        book: "사회 3단원 128~135쪽",
+        slides: [
+          {
+            title: "도시의 뜻과 특징 교실형",
+            design: "교실형(초기)",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-23.html"
+          }
+        ]
+      },
+      {
+        num: 24,
+        title: "도시 생활의 문제점과 캠페인 문구",
+        book: "사회 3단원 136~142쪽",
+        slides: [
+          {
+            title: "도시 문제와 캠페인 문구",
+            design: "교실형",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-24.html"
+          },
+          {
+            title: "도시 생활 마인드맵 탐구",
+            design: "마인드맵형",
+            mode: "사고기법 적용",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-24-mindmap.html"
+          }
+        ]
+      },
+      {
+        num: 25,
+        title: "지구 지킴이 하루 실천 · 환경 제안 편지",
+        book: "도덕 7단원 106~109쪽 · 수행평가 연결",
+        slides: [
+          {
+            title: "지구 지킴이 에코형 (수행평가·그래프)",
+            design: "에코형",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-25.html"
+          },
+          {
+            title: "지구 지킴이 칠판형 (비교판)",
+            design: "칠판형",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-25-chalk.html"
+          }
+        ]
+      },
+      {
+        num: 26,
+        title: "일회용컵 현실·승화전사 원리와 머그컵 구상",
+        book: "학급 머그컵 실천 프로젝트",
+        slides: [
+          {
+            title: "머그컵 만들기 A안",
+            design: "에코형",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-26-eco.html"
+          },
+          {
+            title: "머그컵 만들기 B안",
+            design: "리포트형",
+            mode: "교과서 중심",
+            cls: "3반",
+            url: "https://fortunath.github.io/ib-slides/uoi3-26-report.html"
+          }
+        ]
+      },
+      {
+        num: 27,
+        title: "승화전사 싸인펜으로 그림·거울 글자 그리기",
+        book: "학급 머그컵 실천 프로젝트 (26차시 학습지 공용)",
+        slides: []
+      },
+      {
+        num: 28,
+        title: "머그컵 열 압착 완성 및 단원 성찰",
+        book: "학급 머그컵 실천 프로젝트 (26차시 학습지 공용)",
+        slides: []
+      }
+    ];
+
+    const STORAGE_KEY = "cj_ib_portal_demo_v1";
+    let activeUoi = "uoi3";
+
+    function loadDemoState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { extraSlides: [], extraDesigns: [] };
+    }
+
+    function saveDemoState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function renderDesigns() {
+      const state = loadDemoState();
+      const strip = document.getElementById("designStrip");
+      const select = document.getElementById("reqDesign");
+      strip.innerHTML = "";
+      select.innerHTML = "";
+
+      const allDesigns = [...BASE_DESIGNS, ...state.extraDesigns];
+      allDesigns.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "design-card";
+        card.innerHTML = `
+          <div class="design-swatch ${d.swatch || 'swatch-pending'}">
+            <span>${d.name}</span>
+            <span>${d.pending ? '⏳ 분석 대기' : '샘플'}</span>
+          </div>
+          <div>
+            <div class="design-name">
+              ${d.name}
+              ${d.rec ? '<span class="badge-rec">대표님 추천</span>' : ''}
+              ${d.pending ? '<span class="badge-wait">신청 접수됨</span>' : ''}
+            </div>
+            <p class="design-desc">${d.desc}</p>
+          </div>
+        `;
+        strip.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = d.name;
+        opt.textContent = d.pending ? `${d.name} (분석 대기 중)` : d.name;
+        select.appendChild(opt);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "design-add-card";
+      addBtn.innerHTML = `
+        <strong style="font-size:15px;">+ 새 제니얼리 디자인 신청</strong>
+        <span style="font-size:13px; color: var(--muted);">마음에 드는 미리보기 링크를<br />목록에 추가해 달라고 요청하기</span>
+      `;
+      addBtn.addEventListener("click", () => openModal("designModal"));
+      strip.appendChild(addBtn);
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessonContainer");
+      if (activeUoi !== "uoi3") {
+        const names = {
+          uoi1: "UOI 1 · 우리를 둘러싼 관계",
+          uoi2: "UOI 2 · 세상을 움직이는 숨은 규칙",
+          uoi2027: "2027 UOI 3 · 세계가 돌아가는 방식 (플래너 확정)"
+        };
+        container.innerHTML = `
+          <div class="uoi-placeholder">
+            <h3>${names[activeUoi]}</h3>
+            <p style="margin:0 0 14px; color: var(--muted);">
+              이 시안에서는 현재 수업 중인 <strong>UOI 3(23~28차시)</strong>에 실제 슬라이드가 연결되어 있습니다.<br />
+              내년 새 학기에는 각 UOI 탭마다 차시 서랍장이 똑같은 모습으로 채워집니다.
+            </p>
+            <button class="btn btn-secondary" onclick="switchUoi('uoi3')">UOI 3 실전 서랍장 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const state = loadDemoState();
+      container.innerHTML = "";
+
+      BASE_LESSONS.forEach((lesson) => {
+        const row = document.createElement("div");
+        row.className = "lesson-row";
+
+        const extras = state.extraSlides.filter((s) => Number(s.lessonNum) === lesson.num);
+        const allSlides = [...lesson.slides, ...extras];
+
+        let slidesHtml = "";
+        if (allSlides.length === 0) {
+          slidesHtml = `
+            <div class="empty-lesson-box">
+              <span>아직 만든 HTML 슬라이드가 없어요. 기존 학습지·교과서로 수업하거나 첫 슬라이드를 요청해 보세요.</span>
+              <button class="btn btn-primary btn-sm" data-make-lesson="${lesson.num}">+ 첫 슬라이드 만들기</button>
+            </div>
+          `;
+        } else {
+          const cards = allSlides.map((s) => {
+            const modeClass = s.mode === "사고기법 적용" ? "tag-mode-think" : "tag-mode-book";
+            if (s.pending) {
+              return `
+                <div class="slide-card pending">
+                  <div>
+                    <div class="tags-row">
+                      <span class="tag tag-design">${s.design}</span>
+                      <span class="tag ${modeClass}">${s.mode}</span>
+                      <span class="tag">${s.cls}</span>
+                      <span class="tag tag-wait">⏳ 제작 대기 중</span>
+                    </div>
+                    <div class="slide-card-title" style="margin-top:8px;">${s.title}</div>
+                  </div>
+                  <div class="slide-card-action" style="color: var(--muted);">
+                    <span>학교 컴퓨터에서 생성 중 (약 3~5분)</span>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <a class="slide-card" href="${s.url}" target="_blank" rel="noopener">
+                <div>
+                  <div class="tags-row">
+                    <span class="tag tag-design">${s.design}</span>
+                    <span class="tag ${modeClass}">${s.mode}</span>
+                    <span class="tag">${s.cls}</span>
+                  </div>
+                  <div class="slide-card-title" style="margin-top:8px;">${s.title}</div>
+                </div>
+                <div class="slide-card-action">
+                  <span>수업 슬라이드 열기</span>
+                  <span>↗</span>
+                </div>
+              </a>
+            `;
+          }).join("");
+
+          slidesHtml = `
+            <div class="slides-grid">${cards}</div>
+            <div class="row-footer">
+              <button class="btn btn-secondary btn-sm" data-make-lesson="${lesson.num}">+ 내 스타일로 하나 더 만들기</button>
+            </div>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="lesson-meta">
+            <div class="lesson-num">${lesson.num}차시</div>
+            <h3 class="lesson-title">${lesson.title}</h3>
+            <div class="lesson-book">${lesson.book}</div>
+          </div>
+          <div class="lesson-slides-area">${slidesHtml}</div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll("[data-make-lesson]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("reqLesson").value = btn.getAttribute("data-make-lesson");
+          openModal("slideModal");
+        });
+      });
+    }
+
+    function switchUoi(uoiKey) {
+      activeUoi = uoiKey;
+      document.querySelectorAll(".uoi-tab").forEach((t) => {
+        t.classList.toggle("active", t.getAttribute("data-uoi") === uoiKey);
+      });
+      renderLessons();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".uoi-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchUoi(tab.getAttribute("data-uoi")));
+    });
+
+    document.getElementById("btnOpenSlideModal").addEventListener("click", () => openModal("slideModal"));
+
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderDesigns();
+      renderLessons();
+      showToast("체험용으로 추가한 카드들을 초기 상태로 되돌렸습니다.");
+    });
+
+    document.getElementById("slideRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lessonNum = Number(document.getElementById("reqLesson").value);
+      const cls = document.getElementById("reqClass").value;
+      const design = document.getElementById("reqDesign").value;
+      const mode = document.querySelector('input[name="reqMode"]:checked').value;
+      const memo = document.getElementById("reqMemo").value.trim();
+
+      const state = loadDemoState();
+      state.extraSlides.push({
+        lessonNum,
+        cls,
+        design,
+        mode,
+        pending: true,
+        title: memo ? `${lessonNum}차시 (${memo})` : `${lessonNum}차시 ${design} 맞춤 요청`
+      });
+      saveDemoState(state);
+
+      closeModal("slideModal");
+      document.getElementById("reqMemo").value = "";
+      switchUoi("uoi3");
+      showToast("접수되었습니다! 내년 학교 컴퓨터 안티그래비티가 약 3~5분 뒤 이 차시 옆에 자동으로 올려 드립니다.");
+    });
+
+    document.getElementById("designRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("genName").value.trim();
+      const note = document.getElementById("genNote").value.trim();
+
+      const state = loadDemoState();
+      state.extraDesigns.push({
+        id: "custom_" + Date.now(),
+        name,
+        pending: true,
+        swatch: "swatch-pending",
+        desc: note || "선생님이 올려 주신 제니얼리 링크를 분석해 목록에 올릴 예정입니다."
+      });
+      saveDemoState(state);
+
+      closeModal("designModal");
+      document.getElementById("genName").value = "";
+      document.getElementById("genUrl").value = "";
+      document.getElementById("genNote").value = "";
+      renderDesigns();
+      showToast("새 디자인 신청이 접수되었습니다! 분석 후 디자인 목록에 추가됩니다.");
+    });
+
+    renderDesigns();
+    renderLessons();
+  </script>
+</body>
+</html>
