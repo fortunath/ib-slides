@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>🪞 거울 글자 도우미 · 환경 지킴이 머그컵 만들기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --oat: #F3F0E8;
+      --border: #E2DDD0;
+      --border-strong: #CCC5B4;
+      --ink: #191918;
+      --ink-2: #3D3B36;
+      --muted: #6C685F;
+      --terra: #D97757;
+      --terra-dark: #B55436;
+      --terra-soft: #F9EAE4;
+      --sage: #44695B;
+      --sage-soft: #E8F2EE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      word-break: keep-all;
+    }
+
+    header {
+      background: rgba(250, 249, 245, 0.96);
+      border-bottom: 1.5px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--terra); flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sub-badge {
+      font-size: 14px; font-weight: 700;
+      background: var(--sage-soft); color: var(--sage);
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--terra-dark);
+    }
+
+    .clear-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--oat);
+      color: var(--ink-2);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clear-btn:hover { background: var(--terra-soft); border-color: var(--terra); color: var(--terra-dark); }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      resize: none;
+      outline: none;
+      line-height: 1.35;
+    }
+    textarea:focus { border-color: var(--terra); background: #fff; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--oat);
+      color: var(--ink-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chip:hover { border-color: var(--terra); background: var(--terra-soft); color: var(--terra-dark); }
+
+    /* 거울 결과 카드 */
+    .mirror-card {
+      background: #181715;
+      color: #FAF9F5;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .c-btn {
+      border: 1px solid #48463F;
+      background: #272622;
+      color: #E4DFCF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .c-btn.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+
+    .mirror-board {
+      background: #FFFFFF;
+      color: #141413;
+      border-radius: 18px;
+      border: 3px dashed var(--terra);
+      min-height: 260px;
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .mirror-board.show-grid {
+      background-image:
+        linear-gradient(to right, rgba(217, 119, 87, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 119, 87, 0.16) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .mirror-out {
+      display: inline-block;
+      transform: scaleX(-1);
+      white-space: pre-wrap;
+      line-height: 1.3;
+      letter-spacing: 2px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .size-md { font-size: 54px; }
+    .size-lg { font-size: 76px; }
+    .size-xl { font-size: 102px; }
+
+    .font-sans { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+    .font-serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    .font-round { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; }
+
+    .tip-bar {
+      font-size: 16px;
+      color: #D7D2C6;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .tip-bar strong { color: #F0B46C; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 20px; }
+      textarea { font-size: 22px; }
+      .size-md { font-size: 40px; }
+      .size-lg { font-size: 56px; }
+      .size-xl { font-size: 72px; }
+      .mirror-board { min-height: 200px; padding: 22px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>🪞 거울 글자 도우미</h1>
+    </div>
+    <span class="sub-badge">충주중앙탑초 4학년 · 환경 지킴이 머그컵</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="label-row">
+        <span class="step-label">1. 머그컵에 넣고 싶은 글자를 적어 보세요 (두 줄도 가능해요!)</span>
+        <button class="clear-btn" id="btnClear" type="button">지우기</button>
+      </div>
+      <textarea id="txtIn" rows="2" maxlength="40" placeholder="여기에 글자를 적으면 아래에 거울 글자가 나타나요!">지구를 지켜요!</textarea>
+      <div class="chips" aria-label="추천 환경 다짐 문구">
+        <button class="chip" type="button" data-txt="지구를 지켜요!">🌿 지구를 지켜요!</button>
+        <button class="chip" type="button" data-txt="일회용 컵 안녕!">🥤 일회용 컵 안녕!</button>
+        <button class="chip" type="button" data-txt="푸른 숲을 지켜요">🌳 푸른 숲을 지켜요</button>
+        <button class="chip" type="button" data-txt="작은 실천&#10;큰 변화">✨ 작은 실천 큰 변화</button>
+        <button class="chip" type="button" data-txt="나의 다회용 컵">☕ 나의 다회용 컵</button>
+      </div>
+    </section>
+
+    <section class="mirror-card">
+      <div class="controls">
+        <div class="ctrl-group">
+          <span style="font-size:15px; font-weight:700; color:#F0B46C; margin-right:4px;">크기</span>
+          <button class="c-btn" data-size="size-md" type="button">보통</button>
+          <button class="c-btn active" data-size="size-lg" type="button">크게</button>
+          <button class="c-btn" data-size="size-xl" type="button">아주 크게</button>
+        </div>
+        <div class="ctrl-group">
+          <span style="font-size:15px; font-weight:700; color:#F0B46C; margin-right:4px;">글씨체</span>
+          <button class="c-btn active" data-font="font-sans" type="button">반듯한체</button>
+          <button class="c-btn" data-font="font-round" type="button">둥근체</button>
+          <button class="c-btn" data-font="font-serif" type="button">명조체</button>
+          <button class="c-btn active" id="btnGrid" type="button">모눈선 켜짐</button>
+        </div>
+      </div>
+
+      <div class="mirror-board show-grid" id="mirrorBoard">
+        <div class="mirror-out size-lg font-sans" id="mirrorOut">지구를 지켜요!</div>
+      </div>
+
+      <div class="tip-bar">
+        <strong>2. 전사지의 조금 더 하얀 앞면</strong>에 위 모양 그대로 보고 따라 쓰면, 머그컵에 똑바로 찍혀 나와요!
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const txtIn = document.getElementById('txtIn');
+    const mirrorOut = document.getElementById('mirrorOut');
+    const mirrorBoard = document.getElementById('mirrorBoard');
+    let curSize = 'size-lg';
+    let curFont = 'font-sans';
+
+    function sync() {
+      const val = txtIn.value;
+      mirrorOut.textContent = val.trim() ? val : '글자를 적어 보세요';
+    }
+
+    txtIn.addEventListener('input', sync);
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      txtIn.value = '';
+      sync();
+      txtIn.focus();
+    });
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        txtIn.value = btn.dataset.txt;
+        sync();
+      });
+    });
+
+    document.querySelectorAll('[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mirrorOut.classList.remove(curSize);
+        curSize = btn.dataset.size;
+        mirrorOut.classList.add(curSize);
+      });
+    });
+
+    document.querySelectorAll('[data-font]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mirrorOut.classList.remove(curFont);
+        curFont = btn.dataset.font;
+        mirrorOut.classList.add(curFont);
+      });
+    });
+
+    document.getElementById('btnGrid').addEventListener('click', function() {
+      const on = mirrorBoard.classList.toggle('show-grid');
+      this.classList.toggle('active', on);
+      this.textContent = on ? '모눈선 켜짐' : '모눈선 꺼짐';
+    });
+
+    sync();
+  </script>
+</body>
+</html>
